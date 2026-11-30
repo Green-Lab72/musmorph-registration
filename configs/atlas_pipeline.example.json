@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_name": "atlas_candidate_r01",
+  "age": "E15.5",
+  "run_root": "/absolute/cluster/path/to/new_atlas_candidate_r01",
+  "source_dir": "/absolute/cluster/path/to/initialized/Source/MNC",
+  "initial_average": "/absolute/cluster/path/to/initialized/LM_average.mnc",
+  "registration_mask": "/absolute/cluster/path/to/initialized/LM_average_mask.mnc",
+  "profile": "conservative_v2_intermediate",
+  "scale_mode": "physical_mm",
+  "sampling_floor_voxels": 1.0,
+  "nl_stages": 3,
+  "hash_inputs": false,
+  "array_throttle": 12,
+  "account": "mmarazita",
+  "memory_mb": 30000,
+  "linear_time": "24:00:00",
+  "nonlinear_time": "36:00:00",
+  "minc_toolkit": "/ihome/rgreen/mdj72/minc-toolkit_v2/opt/minc/1.9.18",
+  "extra_path": ["/ix1/rgreen/mdj72/miniconda3/envs/mdj_env/bin"]
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-01",
+  "unit_tests_passed": 21,
+  "shell_syntax": "Generated sbatch/submit scripts checked with bash -n by unit tests",
+  "existing_python_sources": "All 16 baseline SHA-256 hashes unchanged",
+  "cluster_jobs_submitted": false,
+  "synthetic_minc_test": {
+    "status": "PASS_EXECUTION_SMOKE_ONLY",
+    "generator_sha256": "9b288d3621d03ae101bdac59d9fe09e0674bf440e63a3bf73c34bd1b657766f9",
+    "completed_tasks": 19,
+    "point_roundtrip_error_mm": 4.50100849927469e-05,
+    "reused_completed_task": true,
+    "nonlinear_grid_stats": [
+      {
+        "path": "/private/tmp/musmorph-generator-smoke-20261001-d/run/attempts/nl_2.0/19caebb91b9e43cea7f28508baa3ef6e/affine_to_nl2_grid_0.mnc",
+        "min_displacement_mm": -0.0267799995,
+        "max_displacement_mm": 0.02664170781
+      },
+      {
+        "path": "/private/tmp/musmorph-generator-smoke-20261001-d/run/attempts/nl_2.1/d90f54a88e0842cca938166761899dfd/affine_to_nl2_grid_0.mnc",
+        "min_displacement_mm": -0.02737948359,
+        "max_displacement_mm": 0.02775394659
+      }
+    ],
+    "minc_invalid_range_diagnostic_count": 0,
+    "diagnostic_note": "No MINC invalid-range diagnostics in this run. Finite images and point roundtrip checked; no anatomical/topology claim.",
+    "average_receipt": "/private/tmp/musmorph-generator-smoke-20261001-d/run/state/nl_average_2.0.json",
+    "log": "/private/tmp/musmorph-generator-smoke-20261001-d/execution.log"
+  },
+  "limitations": [
+    "Two synthetic subjects; not an anatomical validation",
+    "Larger-cohort Octave xfmavg execution not tested locally",
+    "SLURM behavior tested with a mock scheduler, not the server",
+    "No claim of fold-free nonlinear transforms"
+  ]
+}

@@ -1,0 +1,8 @@
+numpy
+scipy
+nibabel
+h5py
+scikit-image
+vtk>=9.0
+matplotlib
+# Optional acceleration: open3d

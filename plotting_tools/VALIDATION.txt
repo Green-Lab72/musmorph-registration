@@ -1,0 +1,59 @@
+VALIDATION RECORD — 21 October 2026
+Tool version: 2026.10.21.registration_qc.1
+
+BASELINE
+Updated from the supplied enhanced_mesh_dist_tool.py, original SHA-256:
+a3aa332545c130a4519049a59ae8c1cea58638aa2a2d9c72e9931c38f68149b5
+The registration/atlas-construction pipeline was not changed.
+
+LOCAL ENVIRONMENT
+Python 3.12; NumPy/SciPy; VTK 9.3.1; scikit-image 0.26.0;
+NiBabel 5.4.2; h5py 3.16.0; Matplotlib.
+Open3D was not installed in the validation runtime. The VTK distance backend
+was exercised. The optional Open3D path follows the existing raycasting API
+with five-ray sign voting when available, but was not executed locally.
+The interactive GUI/key controls were retained/updated but were not manually
+exercised with a display in this headless validation environment.
+
+AUTOMATED REGRESSION CHECKS
+Command: python3 test_mesh_registration_qc.py
+Result: 12 tests passed, final full suite 11.913 seconds.
+
+1. Thresholded synthetic cylinder/medium versus anatomical ellipsoid:
+   0.25 includes the cylinder; 0.40 exactly recovers the binary head mask.
+2. Signed distances use the image affine, including anisotropic voxel sizes
+   and a nonzero world-coordinate origin. Interior negative, exterior positive.
+3. A deliberately opened mesh is refused for signed distances.
+4. Foreground touching the field-of-view boundary is rejected, not capped.
+5. Specimen simplification retains a closed edge-manifold surface.
+6. Named specimen threshold overrides take precedence over the shared value.
+7. An affine mismatch is rejected rather than silently realigned.
+8. End-to-end batch CLI: aligned, 0.6 mm translated, and internally mismatched
+   synthetic specimens. Translation ranks first for symmetric surface error;
+   its centroid offset is 0.6000 mm. Identical outlines have near-zero surface
+   distance while the internal mismatch lowers intensity correlation.
+9. Threshold preview CLI writes the actual alternative contours and JSON.
+10. A pattern passed with a single positional specimen is explicitly reported
+    as unused for cohort selection.
+11. The legacy intensity-surface CLI still completes for a valid closed image.
+12. An invalid/clipped specimen is recorded in JSON and the ranked CSV;
+    the CLI returns nonzero rather than silently reporting cohort success.
+
+The end-to-end checks also verify PLY and VTP output and per-specimen PNGs.
+An additional one-specimen CLI run produced the visually inspected
+Validation_Examples/SYNTHETIC_shifted_0p6mm_registration_QC.png. It shows the
+intentional 0.6 mm shift, with Dice 0.720 and symmetric mean surface distance
+0.3320 mm (1,000 area samples per direction). These are synthetic values.
+
+FULL-RESOLUTION MINC CHECK
+A separate check used an initialization average, not the final atlas.
+Its source data and derived reports are not distributed here.
+
+LIMITS
+The final embryo_head_atlas_Atlas_NL3.mnc and registered Z_*_nl_3.mnc volumes
+were not attached for numerical analysis. Their optimal thresholds, residual
+alignment and outlier identities remain to be measured using the new tool.
+No statement here certifies a real subject as correctly/incorrectly registered.
+Edge closure/manifold checks do not exhaustively test geometric self-intersection.
+Surface agreement depends on independent anatomical segmentation and may not
+track internal alignment. Use the intensity ranking and slice checkerboards too.
