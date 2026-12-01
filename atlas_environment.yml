@@ -1,0 +1,18 @@
+# Companion to README.md. Install the site MINC Toolkit and Slurm separately.
+# Set config.json's octave_bin to the absolute bin directory actually in use.
+name: atlas-registration
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - octave
+  - numpy
+  - scipy
+  - nibabel
+  - h5py
+  - scikit-image
+  - vtk
+  - matplotlib
+  - pillow
+  - simpleitk

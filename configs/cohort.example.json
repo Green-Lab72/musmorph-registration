@@ -1,0 +1,48 @@
+{
+  "name": "new_embryo_atlas",
+  "project_path": "/path/to/projects/new_embryo_atlas",
+  "specimen_list": "specimens.txt",
+  "voxel_mm": 0.0282233,
+  "profile": "conservative_v1",
+  "max_nl_stage": 3,
+  "experimental_nl4": false,
+  "minc_toolkit": "/opt/minc/1.9.18",
+  "octave_bin": "/path/to/conda/envs/atlas-registration/bin",
+  "account": "your_slurm_account",
+  "partition": "",
+  "array_throttle": 12,
+  "array_chunk_size": 1000,
+  "qc": {
+    "erosions": 2,
+    "min_fail": 0.01,
+    "min_warn": 0.05,
+    "low_pct_warn": 5.0,
+    "high_pct_warn": 2.0
+  },
+  "resources": {
+    "prepare": {
+      "time": "03:00:00",
+      "mem": "16000M"
+    },
+    "lsq6": {
+      "time": "08:00:00",
+      "mem": "30000M"
+    },
+    "lsq12": {
+      "time": "12:00:00",
+      "mem": "30000M"
+    },
+    "nl": {
+      "time": "36:00:00",
+      "mem": "30000M"
+    },
+    "average": {
+      "time": "06:00:00",
+      "mem": "30000M"
+    },
+    "gate": {
+      "time": "00:30:00",
+      "mem": "4000M"
+    }
+  }
+}
